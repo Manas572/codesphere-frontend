@@ -15,7 +15,6 @@ const CFForm = () => {
     }
     setUserId(handle);
     console.log("Submitted Handle:", handle);
-    // You can replace this alert with your API logic later
 
     navigate("/Analysis")
   };

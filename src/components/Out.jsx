@@ -72,7 +72,7 @@ const Out = () => {
     setftc(true);
     setActiveTab("result"); 
     try {
-      const response = await axios.post("https://manas28.pythonanywhere.com/TC/", { code });
+      const response = await axios.post("https://codesphere-backend-7g1g.onrender.com/TC/", { code });
       const answer = response.data?.candidates?.[0]?.content?.parts?.[0]?.text;
       setOutput(answer || "Could not analyze complexity.");
     } catch (error) {

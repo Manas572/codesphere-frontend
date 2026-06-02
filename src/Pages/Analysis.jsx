@@ -123,13 +123,13 @@ const Analysis = () => {
     setLoading(true);
     setError(null);
     try {
-      const infoRes = await axios.get("https://manas28.pythonanywhere.com/info/", {
+      const infoRes = await axios.get("https://codesphere-backend-7g1g.onrender.com/info/", {
         params: { userId },
       });
 
       setData(infoRes.data?.result || []);
 
-      const subRes = await axios.get("https://manas28.pythonanywhere.com/sub/", {
+      const subRes = await axios.get("https://codesphere-backend-7g1g.onrender.com/sub/", {
         params: { userId },
       });
 
@@ -155,7 +155,7 @@ const Analysis = () => {
         }))
       );
 
-      const conRes = await axios.get("https://manas28.pythonanywhere.com/con/", {
+      const conRes = await axios.get("https://codesphere-backend-7g1g.onrender.com/con/", {
         params: { userId },
       });
 
