@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { Navigate } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import Visout from "@/components/Visout";
 import VisIde from "@/components/VisIde";
@@ -8,35 +9,40 @@ import { useEditorStore, Visualization } from "@/store";
 
 const Vis = () => {
   const [loading, setLoading] = useState(true);
-  const { code, inp ,language} = useEditorStore();
+  const { code, inp, language } = useEditorStore();
   const [error, setError] = useState(null);
   const { setSteps } = Visualization();
 
+  useEffect(() => {
+    if (language !== "python") return;
 
-useEffect(() => {
-  if (language === "javascript") {
-    setLoading(false);
-    return;
+    let cancelled = false;
+    const fetchData = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await axios.post(
+          "https://codesphere-backend-7g1g.onrender.com/vis/",
+          { code, input: inp }
+        );
+        if (!cancelled) setSteps(response.data.steps ?? []);
+      } catch (e) {
+        if (!cancelled) setError(e.message);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    fetchData();
+    return () => {
+      cancelled = true;
+    };
+  }, [code, inp, language, setSteps]);
+
+  if (language !== "python") {
+    return <Navigate to="/play" replace />;
   }
 
-  const fetchData = async () => {
-    setLoading(true);
-    try {
-      const response = await axios.post("https://codesphere-backend-7g1g.onrender.com/vis/", {
-        code,
-        input: inp,
-      });
-      setSteps(response.data.steps);
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  fetchData();
-}, [code, inp]); 
-  
   if (loading) {
     return <Component />;
   }

@@ -2,57 +2,34 @@ import { create } from "zustand"
 import { persist } from "zustand/middleware";
 
 const DEFAULT_CODE = {
-  javascript: `// for Visualization
-  // Use input() to read input
-// Example input: 3
-// for execution
-//const fs = require('fs');
-//const n = Number(fs.readFileSync(0, 'utf8').trim());
-const n = Number(input());
-for(let i = 1; i <= n; i++){
-    console.log(i);
-}`,
-
   python: `print("Hello, World!")`,
-
-  cpp: `#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    cout << "Hello, World!" << endl;
-    return 0;
-}`,
-
-  java: `public class Main {
-    public static void main(String[] args) {
-        System.out.println("Hello, World!");
-    }
-}`,
 }
 
 export const useEditorStore = create(
   persist(
-    (set, get) => ({
+    (set) => ({
       language: "python",
       code: DEFAULT_CODE.python,
       inp: "",
-
-      setLanguage: (lang) => {
-        const { language } = get();
-        if (lang === language) return;
-
-        set({
-          language: lang,
-          code: DEFAULT_CODE[lang],
-          inp: "",
-        });
-      },
 
       setCode: (newCode) => set({ code: newCode }),
       setInp: (newinp) => set({ inp: newinp }),
     }),
     {
       name: "editor-store",
+      merge: (persistedState, currentState) => {
+        const savedPythonState = persistedState?.language === "python";
+
+        return {
+          ...currentState,
+          ...persistedState,
+          language: "python",
+          code: savedPythonState
+            ? persistedState.code ?? currentState.code
+            : currentState.code,
+          inp: savedPythonState ? persistedState.inp ?? "" : "",
+        };
+      },
     }
   )
 );
