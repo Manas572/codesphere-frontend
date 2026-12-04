@@ -12,11 +12,11 @@ import {
 
 const RatingChart = ({ data }) => {
   const bands = [
-    { y1: 0, y2: 1200, color: "#808080" },   // Newbie
-    { y1: 1200, y2: 1400, color: "#008000" }, // Pupil
-    { y1: 1400, y2: 1600, color: "#03a89e" }, // Specialist
-    { y1: 1600, y2: 1900, color: "#0000ff" }, // Expert
-    { y1: 1900, y2: 2100, color: "#aa00aa" }, // CM
+    { y1: 0, y2: 1200, color: "#808080" },   
+    { y1: 1200, y2: 1400, color: "#008000" }, 
+    { y1: 1400, y2: 1600, color: "#03a89e" }, 
+    { y1: 1600, y2: 1900, color: "#0000ff" }, 
+    { y1: 1900, y2: 2100, color: "#aa00aa" }, 
   ];
 
   return (
@@ -53,7 +53,7 @@ const RatingChart = ({ data }) => {
               border: "1px solid #3f3f46",
               borderRadius: "12px",
             }}
-            formatter={(value, name, props) => {
+            formatter={(value, name) => {
               if (name === "rating") return [`${value}`, "Rating"];
               return value;
             }}

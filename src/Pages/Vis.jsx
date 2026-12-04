@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import api from "@/lib/api";
 import { Navigate } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import Visout from "@/components/Visout";
@@ -21,8 +21,8 @@ const Vis = () => {
       setLoading(true);
       setError(null);
       try {
-        const response = await axios.post(
-          "https://codesphere-backend-7g1g.onrender.com/vis/",
+        const response = await api.post(
+          "/vis/",
           { code, input: inp }
         );
         if (!cancelled) setSteps(response.data.steps ?? []);

@@ -1,7 +1,7 @@
 import { Ripple } from "@/components/ui/ripple";
 import { useUserStore } from "@/store";
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import api from "@/lib/api";
 import ProfileLayout from "@/components/ProfileLayout";
 import { User, Trophy, Lightbulb, BarChart3 } from "lucide-react";
 import { FeaturesSectionWithHoverEffects } from "@/components/feature-section-with-hover-effects";
@@ -123,13 +123,13 @@ const Analysis = () => {
     setLoading(true);
     setError(null);
     try {
-      const infoRes = await axios.get("https://codesphere-backend-7g1g.onrender.com/info/", {
+      const infoRes = await api.get("/info/", {
         params: { userId },
       });
 
       setData(infoRes.data?.result || []);
 
-      const subRes = await axios.get("https://codesphere-backend-7g1g.onrender.com/sub/", {
+      const subRes = await api.get("/sub/", {
         params: { userId },
       });
 
@@ -155,7 +155,7 @@ const Analysis = () => {
         }))
       );
 
-      const conRes = await axios.get("https://codesphere-backend-7g1g.onrender.com/con/", {
+      const conRes = await api.get("/con/", {
         params: { userId },
       });
 

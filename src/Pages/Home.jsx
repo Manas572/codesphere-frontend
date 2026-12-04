@@ -1,11 +1,9 @@
-import { useState } from 'react'
 import Head from '../components/Head'
 import Feat from '../components/Feat'
+import { Footer } from '@/components/Footer'
 
 
 function Home() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
     <div className=' overflow-hidden'>
@@ -13,6 +11,7 @@ function Home() {
     <Head/>
     </div>
     <Feat/>
+    <Footer />
     </div>
     </>
   )

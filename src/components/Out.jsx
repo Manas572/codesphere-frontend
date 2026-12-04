@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import api from "@/lib/api";
 import { useEditorStore } from "@/store";
 import { useNavigate } from "react-router-dom";
 import { AlertCircle, Clock, Cpu, Eye, Terminal } from "lucide-react";
@@ -21,15 +21,17 @@ const Out = () => {
     setIsAnalyzing(true);
     setComplexity(null);
     try {
-      const response = await axios.post(
-        "https://codesphere-backend-7g1g.onrender.com/TC/",
+      const response = await api.post(
+        "/TC/",
         { code }
       );
-      const answer = response.data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      setComplexity(answer || "Could not analyze complexity.");
+      const data = response.data;
+      const legacyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      const result = data?.result ?? data?.analysis ?? data;
+      setComplexity(legacyText || result || "No complexity details were returned.");
     } catch (error) {
       setComplexity(
-        "Error: " + (error.response?.data?.message || error.message)
+        "Error: " + (error.response?.data?.error || error.response?.data?.message || error.message)
       );
     } finally {
       setIsAnalyzing(false);
@@ -81,9 +83,33 @@ const Out = () => {
               <div className="flex items-center gap-2 mb-2 text-purple-400 font-bold text-xs uppercase tracking-wider">
                 <Cpu size={14} /> Complexity Analysis
               </div>
-              <div className="text-sm text-gray-300 font-mono whitespace-pre-wrap">
-                {complexity}
-              </div>
+              {typeof complexity === "string" ? (
+                <div className="text-sm text-gray-300 font-mono whitespace-pre-wrap">
+                  {complexity}
+                </div>
+              ) : (
+                <div className="space-y-2 text-sm text-gray-300">
+                  {(complexity.time_complexity || complexity.timeComplexity || complexity.time) && (
+                    <p><span className="text-gray-500">Time:</span> {complexity.time_complexity || complexity.timeComplexity || complexity.time}</p>
+                  )}
+                  {(complexity.space_complexity || complexity.spaceComplexity || complexity.space) && (
+                    <p><span className="text-gray-500">Space:</span> {complexity.space_complexity || complexity.spaceComplexity || complexity.space}</p>
+                  )}
+                  {complexity.explanation && (
+                    <p className="font-sans whitespace-pre-wrap break-words">{complexity.explanation}</p>
+                  )}
+                  {(complexity.raw_reply || complexity.error || complexity.reply) && (
+                    <p className="font-mono whitespace-pre-wrap break-words">{complexity.raw_reply || complexity.error || complexity.reply}</p>
+                  )}
+                  {!complexity.time_complexity && !complexity.timeComplexity && !complexity.time &&
+                    !complexity.space_complexity && !complexity.spaceComplexity && !complexity.space &&
+                    !complexity.explanation && !complexity.raw_reply && !complexity.error && !complexity.reply && (
+                      <p className="font-mono whitespace-pre-wrap break-words">
+                        {JSON.stringify(complexity, null, 2) || "No complexity details were returned."}
+                      </p>
+                    )}
+                </div>
+              )}
             </div>
           )}
 

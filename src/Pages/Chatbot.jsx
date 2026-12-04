@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import ChatInterface from "@/components/ChatInt";
 import { Navbar } from "@/components/Navbar";
 import RuixenQueryBox from "@/components/ruixen-query-box";
@@ -16,7 +16,7 @@ const Chatbot = () => {
       <main className="flex flex-col items-center justify-center min-h-[calc(100vh-160px)]">
         <AnimatePresence>
           {isGreeting && (
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.3 } }}
@@ -31,7 +31,7 @@ const Chatbot = () => {
                 <h2 className="text-2xl font-semibold tracking-tight">I am Code Aware</h2>
                 <p className="text-zinc-400 mt-1">Ready to debug, refactor, or build.</p>
               </div>
-            </motion.div>
+            </Motion.div>
           )}
         </AnimatePresence>
 

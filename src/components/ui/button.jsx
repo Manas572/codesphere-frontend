@@ -44,4 +44,6 @@ const Button = React.forwardRef(({ className, variant, size, asChild = false, ..
 });
 Button.displayName = "Button";
 
+// shadcn exports this styling helper alongside the component by design.
+// eslint-disable-next-line react-refresh/only-export-components
 export { Button, buttonVariants };

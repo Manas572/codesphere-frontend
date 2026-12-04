@@ -4,18 +4,14 @@ export default function ProgressBar({ topic, solved, attempted, submissions }) {
   const progress = attempted > 0 ? Math.round((solved / attempted) * 100) : 0;
   const accuracy = submissions > 0 ? Math.round((solved / submissions) * 100) : 0;
 
-  let progressColor = "bg-blue-600";
   let accuracyColor = accuracy < 50 ? "bg-red-400" : accuracy < 75 ? "bg-yellow-400" : "bg-emerald-400";
   let tip = "";
 
   if (accuracy > 55 && attempted > 30) {
-    progressColor = "bg-green-500";
     tip = "Comfortable with it! Try higher rating problems for this tag.";
   } else if (accuracy < 50) {
-    progressColor = "bg-yellow-500";
     tip = "Focus on accuracy. Test edge cases before submitting.";
   } else if (progress < 70) {
-    progressColor = "bg-red-500";
     tip = "Difficulty finishing. Review the core logic of this topic.";
   }
 

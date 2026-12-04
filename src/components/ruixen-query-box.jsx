@@ -1,15 +1,10 @@
-"use client";
-
-import { Mic, SendHorizonal, Upload } from "lucide-react";
-import { useState, useRef } from "react";
+import { SendHorizonal } from "lucide-react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Textarea } from "@/components/ui/textarea";
 import { useAutoResizeTextarea } from "@/hooks/use-auto-resize-textarea";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Button } from "@/components/ui/button";
 import { conversation , useEditorStore} from "@/store";
-import axios from "axios";
-const API = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "");
+import api from "@/lib/api";
 
 export default function RuixenQueryBox() {
   const { textareaRef, adjustHeight } = useAutoResizeTextarea({
@@ -18,7 +13,6 @@ export default function RuixenQueryBox() {
   });
   const [inputValue, setInputValue] = useState("");
 
-  const fileInputRef = useRef(null);
 const { messages, setMsg, isLoading, setLoading } = conversation();
 const { code } = useEditorStore();
 
@@ -32,8 +26,8 @@ const handleSend = async () => {
   setLoading(true);
 
   try {
-    const response = await axios.post(
-  "https://codesphere-backend-7g1g.onrender.com/chatbot/",
+    const response = await api.post(
+  "/chatbot/",
   {
     currentMsg: trimmedInput,
     history: messages,
@@ -51,11 +45,6 @@ const handleSend = async () => {
   }
 };
 
-
-  const handleFileUpload = (files) => {
-    if (!files) return;
-    console.log("Uploaded files:", files);
-  };
 
   return (
     <div className="w-full px-4 py-6">

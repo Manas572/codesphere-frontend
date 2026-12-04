@@ -1,5 +1,5 @@
 import { AnimatedGradientText } from "@/components/ui/animated-gradient-text"
-import { motion } from "motion/react";
+import { motion as Motion } from "motion/react";
 import { Navbar } from "./Navbar";
 
 export default function Head() {
@@ -34,14 +34,14 @@ export default function Head() {
         <div className="bg-cyan-300 h-[362px] w-[362px] absolute rounded-full blur-[120px] -top-[100px] -left-20 opacity-75"></div>
 
         <div className="max-w-lg relative">
-          <motion.h1
+          <Motion.h1
             variants={sentence}
             initial="hidden"
             animate="visible"
             className="font-IBMPlexBold text-6xl max-w-md uppercase flex flex-col gap-3"
           >
             {["Code", "Sphere"].map((text, index) => (
-              <motion.span
+              <Motion.span
                 key={index}
                 variants={word}
                 className="block leading-tight"
@@ -53,9 +53,9 @@ export default function Head() {
                 ) : (
                   text
                 )}
-              </motion.span>
+              </Motion.span>
             ))}
-          </motion.h1>
+          </Motion.h1>
 
           <p className="mt-6 font-IBMPlexRegular text-green-100">
            An interactive coding platform with real-time execution, visualization, and competitive analytics
