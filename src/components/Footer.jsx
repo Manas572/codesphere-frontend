@@ -14,8 +14,6 @@ const exploreLinks = [
 
 const developerLinks = [
   { name: 'Portfolio', href: PORTFOLIO_URL },
-  { name: 'Projects', href: `${PORTFOLIO_URL}#projects` },
-  { name: 'Contact', href: `${PORTFOLIO_URL}#contact` },
   { name: 'GitHub', href: GITHUB_URL },
   { name: 'LinkedIn', href: LINKEDIN_URL },
 ];
