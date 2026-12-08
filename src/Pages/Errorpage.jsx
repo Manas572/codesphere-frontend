@@ -1,6 +1,7 @@
+import { Navbar } from '@/components/Navbar';
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import NavbarComp from './NavbarComp';
+
 
 const Errorpage = () => {
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ const Errorpage = () => {
 
       {/* Navbar */}
       <div className="relative z-20">
-        <NavbarComp />
+        <Navbar />
       </div>
 
       {/* Main full-height hero area */}
