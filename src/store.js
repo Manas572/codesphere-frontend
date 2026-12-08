@@ -54,10 +54,12 @@ export const conversation = create((set) => ({
 export const Visualization = create((set) => ({
   stepno: 0,
   steps: [],
+  stdout: "",
 
-  setSteps: (newSteps) =>
+  setSteps: (newSteps, stdout = "") =>
     set({
       steps: newSteps,
+      stdout,
       stepno: 0,
     }),
 

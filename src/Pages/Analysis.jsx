@@ -1,12 +1,15 @@
 import { Ripple } from "@/components/ui/ripple";
+import { Navigate } from "react-router-dom";
 import { useUserStore } from "@/store";
 import React, { useState, useEffect } from "react";
 import api from "@/lib/api";
 import ProfileLayout from "@/components/ProfileLayout";
-import { User, Trophy, Lightbulb, BarChart3 } from "lucide-react";
+import { User, Trophy, Bot, BarChart3 } from "lucide-react";
 import { FeaturesSectionWithHoverEffects } from "@/components/feature-section-with-hover-effects";
 import { TagDashboard } from "@/components/Tag";
 import PerformanceChart from "@/components/PerformanceChart";
+import { Navbar } from "@/components/Navbar";
+import CFCoach from "@/components/CFcoach";
 
 const Analysis = () => {
   const [analytics, setAnalytics] = useState({ tag_stats: {} });
@@ -109,7 +112,7 @@ const Analysis = () => {
       icon: <Trophy size={20} />,
       badge: null,
     },
-    { id: "tips", name: "Tips", icon: <Lightbulb size={20} />, badge: null },
+    { id: "coach", name: "CF Coach", icon: <Bot size={20} />, badge: null },
     {
       id: "analytics",
       name: "Analytics",
@@ -118,82 +121,90 @@ const Analysis = () => {
     },
   ];
   useEffect(() => {
-  const fetchAllData = async () => {
-    if (!userId ) return;
-    setLoading(true);
-    setError(null);
-    try {
-      const infoRes = await api.get("/info/", {
-        params: { userId },
-      });
+    let cancelled = false;
 
-      setData(infoRes.data?.result || []);
+    const fetchAllData = async () => {
+      const handle = userId?.trim();
+      if (!handle) {
+        setLoading(false);
+        return;
+      }
 
-      const subRes = await api.get("/sub/", {
-        params: { userId },
-      });
+      setLoading(true);
+      setError(null);
+      try {
+        const [infoRes, subRes, conRes] = await Promise.all([
+          api.get("/info/", { params: { userId: handle } }),
+          api.get("/sub/", { params: { userId: handle } }),
+          api.get("/con/", { params: { userId: handle } }),
+        ]);
+        if (cancelled) return;
 
-      const subData = subRes.data || {};
+        setData(infoRes.data?.result || []);
 
-      setAnalytics(subData);
+        const subData = subRes.data || {};
+        setAnalytics(subData);
 
-      const ratingBucket = subData.rating_bucket || {};
+        const transformed = Object.entries(subData.rating_bucket || {})
+          .map(([rating, count]) => ({ rating, count }))
+          .sort((a, b) => Number(a.rating) - Number(b.rating));
+        setRatingChartData(transformed);
 
-      const transformed = Object.entries(ratingBucket)
-        .map(([rating, count]) => ({
-          rating,
-          count,
-        }))
-        .sort((a, b) => Number(a.rating) - Number(b.rating));
+        setVerdictChartData(
+          Object.entries(subData.verdicts || {}).map(([verdict, count]) => ({
+            verdict,
+            count,
+          })),
+        );
 
-      setRatingChartData(transformed);
+        const [lifetime = null, recent = null] = conRes.data || [];
+        setContestStats({ lifetime, recent });
+      } catch (e) {
+        if (!cancelled) {
+          setError(e.response?.data?.error || e.message || "Something went wrong");
+          console.error(e);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
 
-      setVerdictChartData(
-        Object.entries(subData.verdicts || {}).map(([verdict, count]) => ({
-          verdict,
-          count,
-        }))
-      );
+    void fetchAllData();
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
 
-      const conRes = await api.get("/con/", {
-        params: { userId },
-      });
-
-      const [lifetime = null, recent = null] = conRes.data || [];
-
-      setContestStats({
-        lifetime,
-        recent,
-      });
-    } catch (e) {
-      setError(e.response?.data?.error || e.message || "Something went wrong");
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  fetchAllData();
-}, [userId]);
+  if (!userId?.trim()) {
+    return <Navigate to="/userID" replace />;
+  }
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black">
-        <Ripple />
-        <p className="z-10 text-white/50 animate-pulse">Fetching Analysis...</p>
-      </div>
+      <>
+        <Navbar />
+        <div className="min-h-[calc(100vh-5rem)] flex items-center justify-center bg-black">
+          <Ripple />
+          <p className="z-10 text-white/50 animate-pulse">Fetching Analysis...</p>
+        </div>
+      </>
     );
   }
 
   if (error)
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black text-red-500">
-        Error: {error}
-      </div>
+      <>
+        <Navbar />
+        <div className="min-h-[calc(100vh-5rem)] flex items-center justify-center bg-black text-red-500">
+          Error: {error}
+        </div>
+      </>
     );
 
   return (
-    <div className="flex min-h-screen bg-black text-white p-4 gap-6">
+    <>
+      <Navbar />
+      <div className="flex min-h-[calc(100vh-5rem)] bg-black text-white p-4 gap-6">
       {/* --- SIDEBAR --- */}
       <aside
         className={`${isCollapsed ? "w-20" : "w-64"} transition-all duration-300 bg-zinc-900 rounded-2xl p-4 flex-shrink-0 flex flex-col border border-white/5`}
@@ -301,21 +312,20 @@ const Analysis = () => {
   )}
 
   {activeItem === "analytics" && analytics?.tag_stats ? (
-   <TagDashboard tag_stats={analytics.tag_stats} />
+   <TagDashboard
+     tag_stats={analytics.tag_stats}
+     total_solved={analytics.total_solved}
+     total_accepted_submissions={analytics.total_accepted_submissions}
+     total_attempted_submissions={analytics.total_attempted_submissions}
+   />
 ) : activeItem === "analytics" && (
    <div className="p-8 text-zinc-500 text-center">Loading Analytics...</div>
 )}
 
-  {activeItem === "tips" && (
-    <div className="h-full flex items-center justify-center bg-zinc-900/50 rounded-3xl border border-white/5 text-center">
-      <div>
-        <h1 className="text-2xl font-bold mb-2">TIPS</h1>
-        <p className="text-zinc-500">Section coming soon.</p>
-      </div>
-    </div>
-  )}
+  {activeItem === "coach" && <CFCoach embedded initialHandle={userId || ""} />}
 </main>
-    </div>
+      </div>
+    </>
   );
 };
 

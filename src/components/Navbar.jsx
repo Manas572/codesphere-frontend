@@ -7,6 +7,7 @@ const navLinks = [
   { name: 'Play', path: '/play' },
   { name: 'Chatbot', path: '/chatbot' },
   { name: 'Analysis', path: '/userID' },
+  {name: 'Battle',path: '/Battle'}
 ];
 
 export const Navbar = () => {

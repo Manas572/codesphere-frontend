@@ -7,6 +7,7 @@ import ID from './Pages/ID';
 import Analysis from './Pages/Analysis';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import ServerError from '@/components/ServerError';
+import VerifyCodeforces from './Pages/Battle';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
       <Route path='/visualize' element={<ProtectedRoute><Vis /></ProtectedRoute>} />
       <Route path='/userID' element={<ProtectedRoute><ID /></ProtectedRoute>} />
       <Route path='/Analysis' element={<ProtectedRoute><Analysis /></ProtectedRoute>} />
+      <Route path="/Battle" element={<VerifyCodeforces />} />
     </Routes>
   );
 }

@@ -4,7 +4,9 @@ import { authClient } from "@/lib/auth";
 const api = axios.create({
   baseURL:
     import.meta.env.VITE_API_BASE_URL ||
-    "https://codesphere-backend-7g1g.onrender.com",
+    (import.meta.env.DEV
+      ? "http://127.0.0.1:8000"
+      : "https://codesphere-backend-7g1g.onrender.com"),
 });
 
 api.interceptors.request.use(async (config) => {
@@ -29,7 +31,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     const status = error.response?.status;
-    if (status >= 500) {
+    if (status >= 500 && !error.config?.suppressGlobalServerError) {
       const payload = error.response?.data || {};
       const detail = payload.detail || payload.response || error.message || '';
       window.dispatchEvent(

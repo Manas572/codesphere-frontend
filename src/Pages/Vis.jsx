@@ -25,7 +25,7 @@ const Vis = () => {
           "/vis/",
           { code, input: inp }
         );
-        if (!cancelled) setSteps(response.data.steps ?? []);
+        if (!cancelled) setSteps(response.data.steps ?? [], response.data.stdout ?? "");
       } catch (e) {
         if (!cancelled) setError(e.message);
       } finally {
