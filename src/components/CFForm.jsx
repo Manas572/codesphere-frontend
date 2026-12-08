@@ -14,8 +14,6 @@ const CFForm = () => {
       return;
     }
     setUserId(handle);
-    console.log("Submitted Handle:", handle);
-
     navigate("/Analysis")
   };
 

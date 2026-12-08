@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 const Ripple = React.memo(function Ripple({
   mainCircleSize = 250,
-  mainCircleOpacity = 0.3, // Slightly bumped for light blue visibility
+  mainCircleOpacity = 0.3, 
   numCircles = 10,
   className,
   ...props

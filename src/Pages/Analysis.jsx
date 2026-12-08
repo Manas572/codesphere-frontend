@@ -16,7 +16,6 @@ const Analysis = () => {
   const [data, setData] = useState(null);
   const [ratingChartData, setRatingChartData] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const { userId } = useUserStore();
   const [verdictChartData, setVerdictChartData] = useState([]);
   const [contestStats, setContestStats] = useState(null);
@@ -131,12 +130,20 @@ const Analysis = () => {
       }
 
       setLoading(true);
-      setError(null);
       try {
         const [infoRes, subRes, conRes] = await Promise.all([
-          api.get("/info/", { params: { userId: handle } }),
-          api.get("/sub/", { params: { userId: handle } }),
-          api.get("/con/", { params: { userId: handle } }),
+          api.get("/info/", {
+            params: { userId: handle },
+            suppressGlobalServerError: true,
+          }),
+          api.get("/sub/", {
+            params: { userId: handle },
+            suppressGlobalServerError: true,
+          }),
+          api.get("/con/", {
+            params: { userId: handle },
+            suppressGlobalServerError: true,
+          }),
         ]);
         if (cancelled) return;
 
@@ -161,8 +168,31 @@ const Analysis = () => {
         setContestStats({ lifetime, recent });
       } catch (e) {
         if (!cancelled) {
-          setError(e.response?.data?.error || e.message || "Something went wrong");
-          console.error(e);
+          const status = e.response?.status || null;
+          const payload = e.response?.data || {};
+          const rawDetail = payload.detail || payload.response || e.message || "";
+          const detail = typeof rawDetail === "string"
+            ? rawDetail
+            : JSON.stringify(rawDetail);
+
+          window.dispatchEvent(
+            new CustomEvent("codesphere:server-error", {
+              detail: {
+                type: status === 504
+                  ? "Gateway Timeout"
+                  : status
+                    ? "Analysis Error"
+                    : "Connection Error",
+                message:
+                  payload.error ||
+                  payload.message ||
+                  "Could not load Codeforces analysis. Please try again.",
+                detail,
+                status,
+              },
+            }),
+          );
+          console.error("Could not load Codeforces analysis", e);
         }
       } finally {
         if (!cancelled) setLoading(false);
@@ -190,16 +220,6 @@ const Analysis = () => {
       </>
     );
   }
-
-  if (error)
-    return (
-      <>
-        <Navbar />
-        <div className="min-h-[calc(100vh-5rem)] flex items-center justify-center bg-black text-red-500">
-          Error: {error}
-        </div>
-      </>
-    );
 
   return (
     <>
