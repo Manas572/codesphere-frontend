@@ -66,9 +66,9 @@ export const Footer = () => {
           </div>
 
           {/* Right: Link columns */}
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7 md:justify-items-end">
+          <div className="grid grid-cols-2 gap-8 sm:gap-10 md:col-span-7 md:justify-items-end">
             {/* Explore (App routes) */}
-            <div className="w-full max-w-[160px]">
+            <div className="w-full max-w-[180px]">
               <h3 className="font-IBMPlexBold text-xs uppercase tracking-[0.14em] text-white">
                 Explore
               </h3>
@@ -93,49 +93,8 @@ export const Footer = () => {
               </ul>
             </div>
 
-            {/* Platform (Quick jump / highlights) */}
-            <div className="w-full max-w-[160px]">
-              <h3 className="font-IBMPlexBold text-xs uppercase tracking-[0.14em] text-white">
-                Platform
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <NavLink
-                    to="/play"
-                    className="text-white/55 transition-colors hover:text-white"
-                  >
-                    Code Runner
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink
-                    to="/chatbot"
-                    className="text-white/55 transition-colors hover:text-white"
-                  >
-                    AI Assistant
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink
-                    to="/userID"
-                    className="text-white/55 transition-colors hover:text-white"
-                  >
-                    CP Analytics
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink
-                    to="/Battle"
-                    className="text-white/55 transition-colors hover:text-white"
-                  >
-                    Battle Rooms
-                  </NavLink>
-                </li>
-              </ul>
-            </div>
-
             {/* Developer / Portfolio */}
-            <div className="w-full max-w-[160px]">
+            <div className="w-full max-w-[180px]">
               <h3 className="font-IBMPlexBold text-xs uppercase tracking-[0.14em] text-white">
                 Developer
               </h3>

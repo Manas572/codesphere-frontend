@@ -58,7 +58,7 @@ export default function Head() {
           </Motion.h1>
 
           <p className="mt-6 font-IBMPlexRegular text-green-100">
-           An interactive coding platform with real-time execution, visualization, and competitive analytics
+           An interactive coding platform with real-time execution, visualization,live Interactive codeforce Battle and competitive analytics
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export default function Head() {
             width="450"
             height="450"
             alt="bg-image"
-            src="https://png.pngtree.com/thumb_back/fh260/background/20221015/pngtree-abstract-programming-workflow-a-screen-displaying-real-python-code-development-photo-image_28458262.jpg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZ5wRlLdrRJtHVCX3XOpfdLhvrHCFY2MRAoiEbm2ycWA&s=10"
           />
         </div>
       </div>
