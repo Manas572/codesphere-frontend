@@ -1,18 +1,23 @@
 import { NavLink } from 'react-router-dom';
 
 const PORTFOLIO_URL = 'https://portfolio-two-zeta-nh4yycy6wc.vercel.app/';
+const GITHUB_URL = 'https://github.com/Manas572';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/manas-kumar-512523326/';
 
 const exploreLinks = [
   { name: 'Home', path: '/' },
   { name: 'Play', path: '/play' },
   { name: 'Chatbot', path: '/chatbot' },
   { name: 'Analysis', path: '/userID' },
+  { name: 'Battle', path: '/Battle' },
 ];
 
 const developerLinks = [
   { name: 'Portfolio', href: PORTFOLIO_URL },
   { name: 'Projects', href: `${PORTFOLIO_URL}#projects` },
   { name: 'Contact', href: `${PORTFOLIO_URL}#contact` },
+  { name: 'GitHub', href: GITHUB_URL },
+  { name: 'LinkedIn', href: LINKEDIN_URL },
 ];
 
 export const Footer = () => {
@@ -118,6 +123,14 @@ export const Footer = () => {
                     className="text-white/55 transition-colors hover:text-white"
                   >
                     CP Analytics
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="/Battle"
+                    className="text-white/55 transition-colors hover:text-white"
+                  >
+                    Battle Rooms
                   </NavLink>
                 </li>
               </ul>
