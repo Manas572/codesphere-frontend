@@ -6,7 +6,7 @@ function getBattleSocketUrl(token) {
     import.meta.env.VITE_API_BASE_URL ||
     (import.meta.env.DEV
       ? "http://127.0.0.1:8000"
-      : "https://codesphere-backend-7g1g.onrender.com");
+      : "https://codesphere-backend-upxh.onrender.com");
 
   const url = new URL(configuredBase, window.location.href);
   url.protocol = url.protocol === "https:" || url.protocol === "wss:" ? "wss:" : "ws:";
